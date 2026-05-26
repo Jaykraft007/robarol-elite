@@ -1,4 +1,10 @@
 node_modules
 dist
+client/dist
+server/dist
 .DS_Store
 *.local
+!.env.example
+*.log
+server/logs/
+config.bat
