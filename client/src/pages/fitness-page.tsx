@@ -124,34 +124,44 @@ export function FitnessPage() {
                             </div>
                         </article>
 
-                        <a
-                            href="https://www.straitstimes.com/life/food/tastemakers-how-aston-soon-went-from-being-a-hawker-to-owner-of-37-restaurants"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="group relative block min-h-[24rem] overflow-hidden rounded-[1.45rem] border border-stone-900/80 bg-black shadow-[0_14px_34px_rgba(15,23,42,0.14)] sm:min-h-[11.6rem] lg:min-h-[31rem]"
-                        >
-                            <img
-                                src="/assets/fitness-1.png"
-                                alt="Bodycraft Fitness owner during a studio shoot"
-                                className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                            />
-                            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,4,5,0.08),rgba(4,4,5,0.62)_58%,rgba(4,4,5,0.84))]" />
-                            <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
-                                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/62">
-                                    Bodycraft Fitness PTE Ltd
-                                </p>
-                                <div className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#ffd8c8]">
-                                    Read feature
-                                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                        <div className="grid gap-3">
+                            <article className="group relative min-h-[24rem] overflow-hidden rounded-[1.45rem] border border-stone-900/80 bg-black shadow-[0_14px_34px_rgba(15,23,42,0.14)] sm:min-h-[11.6rem] lg:min-h-[31rem]">
+                                <img
+                                    src="/assets/fitness-1.png"
+                                    alt="Bodycraft Fitness owner during a studio shoot"
+                                    className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                                />
+                                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,4,5,0.08),rgba(4,4,5,0.62)_58%,rgba(4,4,5,0.84))]" />
+                                <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
+                                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/62">
+                                        Bodycraft Fitness PTE Ltd
+                                    </p>
                                 </div>
-                            </div>
-                        </a>
+                            </article>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <section className="pb-8 pt-5 sm:pb-12 sm:pt-6">
                 <div className="mx-auto w-[min(1120px,calc(100%-1rem))] sm:w-[min(1120px,calc(100%-1.5rem))]">
+                    <a
+                        href="https://www.straitstimes.com/life/food/tastemakers-how-aston-soon-went-from-being-a-hawker-to-owner-of-37-restaurants"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group mb-4 flex items-start justify-between gap-3 rounded-[1.2rem] border border-stone-200/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,245,239,0.96))] px-4 py-3.5 text-slate-900 shadow-[0_10px_24px_rgba(15,23,42,0.05)] transition duration-300 ease-out hover:-translate-y-0.5 hover:border-[#d9b09f] hover:shadow-[0_14px_30px_rgba(15,23,42,0.07)] sm:px-5 sm:py-4"
+                    >
+                        <div>
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-stone-500">
+                                External Feature
+                            </p>
+                            <p className="mt-1 text-sm font-semibold leading-6 text-slate-900 sm:text-[0.95rem]">
+                                Tastemakers: How Aston Soon went from being a hawker to owner of 37 restaurants
+                            </p>
+                        </div>
+                        <ArrowUpRightIcon className="mt-1 h-4 w-4 shrink-0 text-[#b54f32] transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+
                     <div className="grid gap-4 md:grid-cols-2">
                         {trainingPrograms.map(({ title, price, label, description, points }) => (
                             <article

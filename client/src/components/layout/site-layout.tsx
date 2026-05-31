@@ -27,7 +27,7 @@ export function SiteLayout() {
     const { company, navigation } = useSiteData();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const location = useLocation();
-    const mobileNavigation = [...navigation].sort((left, right) => {
+    const headerNavigation = [...navigation].sort((left, right) => {
         if (left.label === "Finance" && right.label === "Fitness") {
             return -1;
         }
@@ -93,7 +93,7 @@ export function SiteLayout() {
                         </div>
 
                         <nav className="hidden md:flex md:items-center md:gap-8 lg:gap-10">
-                            {navigation.map((link) => (
+                            {headerNavigation.map((link) => (
                                 <NavLink
                                     key={link.to}
                                     to={link.to}
@@ -148,7 +148,7 @@ export function SiteLayout() {
                 </div>
 
                 <nav className="mt-5 grid gap-1.5">
-                    {mobileNavigation.map((link) => (
+                    {headerNavigation.map((link) => (
                         <NavLink
                             key={link.to}
                             to={link.to}
