@@ -27,6 +27,17 @@ export function SiteLayout() {
     const { company, navigation } = useSiteData();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const location = useLocation();
+    const mobileNavigation = [...navigation].sort((left, right) => {
+        if (left.label === "Finance" && right.label === "Fitness") {
+            return -1;
+        }
+
+        if (left.label === "Fitness" && right.label === "Finance") {
+            return 1;
+        }
+
+        return 0;
+    });
 
     useEffect(() => {
         setIsMenuOpen(false);
@@ -65,7 +76,7 @@ export function SiteLayout() {
                             <img
                                 src="/assets/robarol-logo.png"
                                 alt={`${company.name} logo`}
-                                className="h-11 w-auto max-w-[10.5rem] object-contain sm:h-[3.1rem] sm:max-w-[13rem]"
+                                className="h-10 w-auto max-w-[9.75rem] object-contain sm:h-[2.85rem] sm:max-w-[12rem]"
                             />
                         </NavLink>
 
@@ -124,7 +135,7 @@ export function SiteLayout() {
                     <img
                         src="/assets/robarol-logo.png"
                         alt={`${company.name} logo`}
-                        className="h-9 w-auto max-w-[9rem] object-contain"
+                        className="h-8 w-auto max-w-[8.25rem] object-contain"
                     />
                     <button
                         type="button"
@@ -137,7 +148,7 @@ export function SiteLayout() {
                 </div>
 
                 <nav className="mt-5 grid gap-1.5">
-                    {navigation.map((link) => (
+                    {mobileNavigation.map((link) => (
                         <NavLink
                             key={link.to}
                             to={link.to}

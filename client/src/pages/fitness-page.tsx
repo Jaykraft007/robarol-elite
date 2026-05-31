@@ -125,7 +125,12 @@ export function FitnessPage() {
                         </article>
 
                         <div className="grid gap-3">
-                            <article className="group relative min-h-[11.6rem] overflow-hidden rounded-[1.45rem] border border-stone-900/80 bg-black shadow-[0_14px_34px_rgba(15,23,42,0.14)]">
+                            <a
+                                href="https://www.straitstimes.com/life/food/tastemakers-how-aston-soon-went-from-being-a-hawker-to-owner-of-37-restaurants"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="group relative block min-h-[24rem] overflow-hidden rounded-[1.45rem] border border-stone-900/80 bg-black shadow-[0_14px_34px_rgba(15,23,42,0.14)] sm:min-h-[11.6rem]"
+                            >
                                 <img
                                     src="/assets/fitness-1.png"
                                     alt="Bodycraft Fitness owner during a studio shoot"
@@ -136,23 +141,21 @@ export function FitnessPage() {
                                     <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/62">
                                         Bodycraft Fitness PTE Ltd
                                     </p>
-                                    <p className="mt-2 text-base font-semibold text-white">
-                                        Model personal training
-                                    </p>
-                                    <p className="mt-1 text-sm text-[#ffd8c8]">
-                                        $200/hr
-                                    </p>
+                                    <div className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#ffd8c8]">
+                                        Read feature
+                                        <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                                    </div>
                                 </div>
-                            </article>
+                            </a>
 
-                            <article className="group relative min-h-[11.6rem] overflow-hidden rounded-[1.45rem] border border-stone-900/80 bg-black shadow-[0_14px_34px_rgba(15,23,42,0.14)]">
+                            <article className="group relative min-h-[24rem] overflow-hidden rounded-[1.45rem] border border-stone-900/80 bg-black shadow-[0_14px_34px_rgba(15,23,42,0.14)] sm:min-h-[11.6rem]">
                                 <img
                                     src="/assets/fitness-3.png"
                                     alt="Bodycraft Fitness branded portrait"
                                     className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                                 />
                                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,4,5,0.08),rgba(4,4,5,0.6)_58%,rgba(4,4,5,0.82))]" />
-                                <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
+                                {/* <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
                                     <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/62">
                                         Added Service
                                     </p>
@@ -162,7 +165,7 @@ export function FitnessPage() {
                                     <p className="mt-1 text-sm text-[#ffd8c8]">
                                         Competitive and beginner sessions
                                     </p>
-                                </div>
+                                </div> */}
                             </article>
                         </div>
                     </div>
