@@ -52,7 +52,7 @@ export function FitnessPage() {
     return (
         <>
             <section className="pt-2.5 sm:pt-4">
-                <div className="mx-auto grid w-[min(1120px,calc(100%-1rem))] gap-4 sm:w-[min(1120px,calc(100%-1.5rem))] lg:grid-cols-[1.02fr_0.98fr] lg:items-stretch">
+                <div className="mx-auto grid w-[min(1120px,calc(100%-1rem))] gap-4 sm:w-[min(1120px,calc(100%-1.5rem))] lg:grid-cols-[0.76fr_1.24fr] lg:items-stretch">
                     <div className="flex flex-col justify-center">
                         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-stone-500">
                             Fitness
@@ -95,7 +95,7 @@ export function FitnessPage() {
                         </div>
                     </div>
 
-                    <div className="grid gap-3 sm:grid-cols-[1.08fr_0.92fr]">
+                    <div className="grid gap-3 sm:grid-cols-[1.08fr_0.92fr] lg:grid-cols-[1fr_1fr]">
                         <article className="group relative min-h-[24rem] overflow-hidden rounded-[1.55rem] border border-stone-900/80 bg-black shadow-[0_18px_40px_rgba(15,23,42,0.16)] sm:min-h-[31rem]">
                             <img
                                 src="/assets/fitness-2.png"
@@ -124,50 +124,28 @@ export function FitnessPage() {
                             </div>
                         </article>
 
-                        <div className="grid gap-3">
-                            <a
-                                href="https://www.straitstimes.com/life/food/tastemakers-how-aston-soon-went-from-being-a-hawker-to-owner-of-37-restaurants"
-                                target="_blank"
-                                rel="noreferrer"
-                                className="group relative block min-h-[24rem] overflow-hidden rounded-[1.45rem] border border-stone-900/80 bg-black shadow-[0_14px_34px_rgba(15,23,42,0.14)] sm:min-h-[11.6rem]"
-                            >
-                                <img
-                                    src="/assets/fitness-1.png"
-                                    alt="Bodycraft Fitness owner during a studio shoot"
-                                    className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                                />
-                                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,4,5,0.08),rgba(4,4,5,0.62)_58%,rgba(4,4,5,0.84))]" />
-                                <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
-                                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/62">
-                                        Bodycraft Fitness PTE Ltd
-                                    </p>
-                                    <div className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#ffd8c8]">
-                                        Read feature
-                                        <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                                    </div>
+                        <a
+                            href="https://www.straitstimes.com/life/food/tastemakers-how-aston-soon-went-from-being-a-hawker-to-owner-of-37-restaurants"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="group relative block min-h-[24rem] overflow-hidden rounded-[1.45rem] border border-stone-900/80 bg-black shadow-[0_14px_34px_rgba(15,23,42,0.14)] sm:min-h-[11.6rem] lg:min-h-[31rem]"
+                        >
+                            <img
+                                src="/assets/fitness-1.png"
+                                alt="Bodycraft Fitness owner during a studio shoot"
+                                className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                            />
+                            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,4,5,0.08),rgba(4,4,5,0.62)_58%,rgba(4,4,5,0.84))]" />
+                            <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
+                                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/62">
+                                    Bodycraft Fitness PTE Ltd
+                                </p>
+                                <div className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#ffd8c8]">
+                                    Read feature
+                                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
                                 </div>
-                            </a>
-
-                            <article className="group relative min-h-[24rem] overflow-hidden rounded-[1.45rem] border border-stone-900/80 bg-black shadow-[0_14px_34px_rgba(15,23,42,0.14)] sm:min-h-[11.6rem]">
-                                <img
-                                    src="/assets/fitness-3.png"
-                                    alt="Bodycraft Fitness branded portrait"
-                                    className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                                />
-                                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,4,5,0.08),rgba(4,4,5,0.6)_58%,rgba(4,4,5,0.82))]" />
-                                {/* <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
-                                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/62">
-                                        Added Service
-                                    </p>
-                                    <p className="mt-2 text-base font-semibold text-white">
-                                        Swimming coaching available
-                                    </p>
-                                    <p className="mt-1 text-sm text-[#ffd8c8]">
-                                        Competitive and beginner sessions
-                                    </p>
-                                </div> */}
-                            </article>
-                        </div>
+                            </div>
+                        </a>
                     </div>
                 </div>
             </section>
