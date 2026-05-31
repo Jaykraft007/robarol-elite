@@ -176,6 +176,11 @@ export function FitnessPage() {
                                         <h2 className="font-hero-display mt-2 text-[1.2rem] leading-tight text-slate-950 sm:text-[1.35rem]">
                                             {title}
                                         </h2>
+                                        {title.toLowerCase().includes("swimming") ? (
+                                            <span className="mt-2 inline-flex rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-700">
+                                                Certified swimming coach
+                                            </span>
+                                        ) : null}
                                     </div>
                                     <span className="rounded-full border border-[#d9b09f] bg-[#fbefe9] px-3 py-1.5 text-[12px] font-semibold text-[#8f3c28]">
                                         {price}
