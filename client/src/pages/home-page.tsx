@@ -24,8 +24,8 @@ export function HomePage() {
             category: "automobiles" as const,
             label: "Automobiles",
             description: "Selected luxury cars and SUVs.",
-            image: "/assets/car-image.png",
-            imagePosition: "object-[58%_center]",
+            image: "/assets/car-image.jpeg",
+            imagePosition: "object-[50%_center]",
             desktopClass: "lg:flex-[1.14] lg:h-[34rem]",
             Icon: CarIcon
         },

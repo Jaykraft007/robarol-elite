@@ -100,7 +100,7 @@ export function FitnessPage() {
                             <img
                                 src="/assets/fitness-2.png"
                                 alt="Bodycraft Fitness owner in a brand portrait"
-                                className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                                className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03] w-full"
                             />
                             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,4,5,0.12),rgba(4,4,5,0.5)_48%,rgba(4,4,5,0.88))]" />
                             <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
@@ -156,7 +156,7 @@ export function FitnessPage() {
                                 External Feature
                             </p>
                             <p className="mt-1 text-sm font-semibold leading-6 text-slate-900 sm:text-[0.95rem]">
-                                Tastemakers: How Aston Soon went from being a hawker to owner of 37 restaurants
+                                Brand owner of Robarol- Bodycraft fitness ..was featured in Singapore Straits Time
                             </p>
                         </div>
                         <ArrowUpRightIcon className="mt-1 h-4 w-4 shrink-0 text-[#b54f32] transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
