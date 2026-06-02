@@ -178,8 +178,8 @@ export function SiteLayout() {
 
             <footer className="pb-4 pt-2.5 sm:pb-7 sm:pt-5">
                 <div className="mx-auto w-[min(1200px,calc(100%-1rem))] rounded-[1.35rem] border border-stone-200 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(249,246,240,0.95))] p-4 shadow-[0_12px_28px_rgba(15,23,42,0.05)] sm:w-[min(1200px,calc(100%-1.5rem))] sm:rounded-[1.65rem] sm:p-5 sm:shadow-[0_14px_36px_rgba(15,23,42,0.06)]">
-                    <div className="grid gap-4 sm:gap-5 lg:grid-cols-[1.12fr_0.58fr_0.8fr] lg:items-start">
-                        <div>
+                    <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-[1.12fr_0.58fr_0.8fr] lg:items-start">
+                        <div className="col-span-2 lg:col-span-1">
                             <img
                                 src="/assets/robarol-logo.png"
                                 alt={`${company.name} logo`}
