@@ -81,6 +81,8 @@ export interface InquiryCreatePayload {
     location: string;
     message: string;
     source: "contact_page" | "listing_modal";
+    interestLabel?: string | null;
+    turnstileToken?: string | null;
 }
 
 export interface AdminSession {

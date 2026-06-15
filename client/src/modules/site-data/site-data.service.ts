@@ -95,25 +95,6 @@ function createApiError(statusCode: number, message: string, details?: unknown) 
     return new ApiError(statusCode, message, details);
 }
 
-function createInquiryResponse(payload: InquiryCreatePayload): Inquiry {
-    const timestamp = new Date().toISOString();
-
-    return {
-        id: crypto.randomUUID(),
-        listingId: payload.listingId ?? null,
-        listingTitle: null,
-        fullName: payload.fullName,
-        email: payload.email,
-        phone: payload.phone,
-        location: payload.location,
-        message: payload.message,
-        source: payload.source,
-        status: "new",
-        createdAt: timestamp,
-        updatedAt: timestamp
-    };
-}
-
 export async function fetchPublicSiteData(): Promise<SiteDataSnapshot> {
     const { data, error } = await supabase
         .from("listings")
@@ -203,24 +184,39 @@ export async function updateListingRecordStatus(listingId: string, status: Listi
 }
 
 export async function createInquiryRecord(payload: InquiryCreatePayload) {
-    const { error } = await supabase
-        .from("inquiries")
-        .insert({
-            listing_id: payload.listingId ?? null,
-            full_name: payload.fullName,
-            email: payload.email,
-            phone: payload.phone,
-            location: payload.location,
-            message: payload.message,
-            source: payload.source,
-            status: "new"
-        });
+    const { data, error } = await supabase.functions.invoke<Inquiry>("submit-inquiry", {
+        body: payload
+    });
 
     if (error) {
-        throw createApiError(500, "Unable to submit inquiry.", error.message);
+        let statusCode = 500;
+        let message = "Unable to submit inquiry.";
+        let details: unknown = error.message;
+
+        if ("context" in error && error.context instanceof Response) {
+            statusCode = error.context.status || statusCode;
+
+            try {
+                const body = await error.context.clone().json() as { message?: string; details?: unknown };
+
+                if (body.message) {
+                    message = body.message;
+                }
+
+                details = body.details ?? details;
+            } catch {
+                details = error.message;
+            }
+        }
+
+        throw createApiError(statusCode, message, details);
     }
 
-    return createInquiryResponse(payload);
+    if (!data) {
+        throw createApiError(500, "Unable to submit inquiry.", "No inquiry response was returned.");
+    }
+
+    return data;
 }
 
 export async function fetchInquiryRecords() {

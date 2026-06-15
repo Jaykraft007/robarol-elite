@@ -10,3 +10,4 @@ function getRequiredClientEnv(name: "VITE_SUPABASE_URL" | "VITE_SUPABASE_ANON_KE
 
 export const supabaseUrl = getRequiredClientEnv("VITE_SUPABASE_URL");
 export const supabaseAnonKey = getRequiredClientEnv("VITE_SUPABASE_ANON_KEY");
+export const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() || null;

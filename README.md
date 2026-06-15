@@ -24,3 +24,22 @@ Monolith workspace for the Robarol frontend and Supabase-backed backend.
 - `npm run dev`
 - `npm run build`
 - `npm run seed`
+
+## Inquiry Emails
+
+Public inquiry forms submit through the Supabase Edge Function at `supabase/functions/submit-inquiry`.
+The function saves the inquiry, sends the customer acknowledgment, and notifies `yachts@robarol.com`.
+
+Required production setup:
+
+1. Verify `robarol.com` with Resend so `Robarol <yachts@robarol.com>` can send transactional email.
+2. Set Supabase Function secrets:
+   - `RESEND_API_KEY`
+   - `TURNSTILE_SECRET_KEY`
+   - `MAIL_FROM_NAME=Robarol`
+   - `MAIL_FROM_ADDRESS=yachts@robarol.com`
+   - `MAIL_ADMIN_TO=yachts@robarol.com`
+   - `SITE_URL=https://www.robarol.com`
+3. Set `VITE_TURNSTILE_SITE_KEY` in the frontend deploy environment.
+4. Apply all Supabase migrations, including the migration that drops public anonymous inquiry inserts.
+5. Deploy the function with `supabase functions deploy submit-inquiry`.

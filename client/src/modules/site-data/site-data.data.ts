@@ -6,7 +6,7 @@ export const companyProfile: CompanyProfile = {
     tagline: "Yachts & Automobiles",
     description: "Yachts & automobiles, business development, finance & loans, and visa support for foreigners.",
     contactName: "Lats",
-    email: "robarolsg@gmail.com",
+    email: "yachts@robarol.com",
     phone: "+65 8086 8730",
     whatsappNumber: "6580868730",
     websiteUrl: "https://www.robarol.com",
