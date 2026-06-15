@@ -138,8 +138,8 @@ export function ContactPage() {
             </section>
 
             <section className="pb-7 pt-4 sm:pb-9 sm:pt-5">
-                <div className="mx-auto grid w-[min(1120px,calc(100%-1rem))] gap-4 sm:w-[min(1120px,calc(100%-1.5rem))] sm:gap-5 lg:grid-cols-[0.94fr_1.06fr]">
-                    <aside className="rounded-[1.35rem] border border-stone-200/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(249,246,240,0.95))] p-4 shadow-[0_12px_28px_rgba(15,23,42,0.05)] sm:rounded-[1.55rem] sm:p-5">
+                <div className="mx-auto grid w-[min(1120px,calc(100%-1rem))] min-w-0 gap-4 sm:w-[min(1120px,calc(100%-1.5rem))] sm:gap-5 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)]">
+                    <aside className="min-w-0 overflow-hidden rounded-[1.35rem] border border-stone-200/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(249,246,240,0.95))] p-4 shadow-[0_12px_28px_rgba(15,23,42,0.05)] sm:rounded-[1.55rem] sm:p-5">
                         <div>
                             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-stone-500">
                                 Direct Contact
@@ -154,43 +154,43 @@ export function ContactPage() {
                                 href={buildWhatsAppLink(company.whatsappNumber, "Hello Robarol, I would like to make an inquiry.")}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="flex items-center gap-3 rounded-[1.1rem] border border-emerald-200/80 bg-emerald-50/92 px-3.5 py-3.5 text-sm text-emerald-800 shadow-[0_10px_24px_rgba(5,150,105,0.07)] transition duration-300 ease-out hover:-translate-y-0.5"
+                                className="flex min-w-0 max-w-full items-center gap-3 rounded-[1.1rem] border border-emerald-200/80 bg-emerald-50/92 px-3.5 py-3.5 text-sm text-emerald-800 shadow-[0_10px_24px_rgba(5,150,105,0.07)] transition duration-300 ease-out hover:-translate-y-0.5"
                             >
                                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 text-white shadow-[0_10px_20px_rgba(22,163,74,0.18)]">
                                     <WhatsappIcon className="h-4 w-4" />
                                 </span>
                                 <span className="min-w-0 flex-1">
                                     <span className="block font-semibold">WhatsApp</span>
-                                    <span className="block text-[13px] text-emerald-700">{company.phone}</span>
+                                    <span className="block truncate text-[13px] text-emerald-700">{company.phone}</span>
                                 </span>
-                                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700">Open</span>
+                                <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700">Open</span>
                             </a>
                         </div>
 
-                        <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                        <div className="mt-3 grid min-w-0 gap-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                             <a
                                 href={`tel:${company.phone.replace(/\s+/g, "")}`}
-                                className="flex items-center gap-3 rounded-[1rem] border border-stone-200/75 bg-white/84 px-3.5 py-3 text-sm text-slate-900 shadow-[0_8px_18px_rgba(15,23,42,0.04)] transition duration-300 ease-out hover:-translate-y-0.5"
+                                className="flex min-w-0 items-center gap-3 rounded-[1rem] border border-stone-200/75 bg-white/84 px-3.5 py-3 text-sm text-slate-900 shadow-[0_8px_18px_rgba(15,23,42,0.04)] transition duration-300 ease-out hover:-translate-y-0.5"
                             >
-                                <span className="inline-flex h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full bg-stone-100 text-slate-700">
+                                <span className="inline-flex h-[2.125rem] w-[2.125rem] shrink-0 items-center justify-center rounded-full bg-stone-100 text-slate-700">
                                     <PhoneIcon className="h-4 w-4" />
                                 </span>
-                                <span className="min-w-0">
+                                <span className="min-w-0 flex-1">
                                     <span className="block font-semibold">Phone</span>
-                                    <span className="block text-[13px] text-slate-600">{company.phone}</span>
+                                    <span className="block truncate text-[13px] text-slate-600">{company.phone}</span>
                                 </span>
                             </a>
 
                             <a
                                 href={`mailto:${company.email}`}
-                                className="flex items-center gap-3 rounded-[1rem] border border-stone-200/75 bg-white/84 px-3.5 py-3 text-sm text-slate-900 shadow-[0_8px_18px_rgba(15,23,42,0.04)] transition duration-300 ease-out hover:-translate-y-0.5"
+                                className="flex min-w-0 items-center gap-3 rounded-[1rem] border border-stone-200/75 bg-white/84 px-3.5 py-3 text-sm text-slate-900 shadow-[0_8px_18px_rgba(15,23,42,0.04)] transition duration-300 ease-out hover:-translate-y-0.5"
                             >
-                                <span className="inline-flex h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full bg-stone-100 text-slate-700">
+                                <span className="inline-flex h-[2.125rem] w-[2.125rem] shrink-0 items-center justify-center rounded-full bg-stone-100 text-slate-700">
                                     <MailIcon className="h-4 w-4" />
                                 </span>
-                                <span className="min-w-0">
+                                <span className="min-w-0 flex-1">
                                     <span className="block font-semibold">Email</span>
-                                    <span className="block text-[13px] text-slate-600">{company.email}</span>
+                                    <span className="block break-all text-[13px] leading-5 text-slate-600">{company.email}</span>
                                 </span>
                             </a>
                         </div>
@@ -220,29 +220,29 @@ export function ContactPage() {
                             </div>
                         </div>
 
-                        <div className="mt-4 flex gap-2.5">
+                        <div className="mt-4 grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2.5">
                             <a
                                 href={company.instagramUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2.5 text-[13px] font-semibold text-slate-900 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-950 hover:bg-stone-50"
+                                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-3 py-2.5 text-[13px] font-semibold text-slate-900 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-950 hover:bg-stone-50 sm:px-4"
                             >
-                                <InstagramIcon className="h-4 w-4" />
-                                Instagram
+                                <InstagramIcon className="h-4 w-4 shrink-0" />
+                                <span className="truncate">Instagram</span>
                             </a>
                             <a
                                 href={company.facebookUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2.5 text-[13px] font-semibold text-slate-900 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-950 hover:bg-stone-50"
+                                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-3 py-2.5 text-[13px] font-semibold text-slate-900 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-950 hover:bg-stone-50 sm:px-4"
                             >
-                                <FacebookIcon className="h-4 w-4" />
-                                Facebook
+                                <FacebookIcon className="h-4 w-4 shrink-0" />
+                                <span className="truncate">Facebook</span>
                             </a>
                         </div>
                     </aside>
 
-                    <div className="rounded-[1.35rem] border border-stone-200/80 bg-white/92 p-4 shadow-[0_12px_28px_rgba(15,23,42,0.05)] sm:rounded-[1.55rem] sm:p-5 lg:p-6">
+                    <div className="min-w-0 overflow-hidden rounded-[1.35rem] border border-stone-200/80 bg-white/92 p-4 shadow-[0_12px_28px_rgba(15,23,42,0.05)] sm:rounded-[1.55rem] sm:p-5 lg:p-6">
                         {isSubmitted ? (
                             <div className="rounded-[1.2rem] border border-emerald-200/85 bg-[linear-gradient(135deg,rgba(236,253,245,0.96),rgba(255,255,255,0.96))] p-4 shadow-[0_14px_34px_rgba(5,150,105,0.08)] sm:p-5">
                                 <div className="flex items-start gap-3">
