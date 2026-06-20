@@ -160,6 +160,16 @@ export function FacebookIcon(props: SiteIconProps) {
     );
 }
 
+export function CarousellIcon(props: SiteIconProps) {
+    return (
+        <BaseIcon {...props}>
+            <path d="M6.5 8h11l1 11h-13l1-11Z" />
+            <path d="M9 8a3 3 0 0 1 6 0" />
+            <path d="M9.4 14.2a3 3 0 0 0 5.2 0" />
+        </BaseIcon>
+    );
+}
+
 export function SearchIcon(props: SiteIconProps) {
     return (
         <BaseIcon {...props}>

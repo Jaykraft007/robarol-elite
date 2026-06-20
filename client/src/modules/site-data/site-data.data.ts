@@ -13,7 +13,8 @@ export const companyProfile: CompanyProfile = {
     websiteLabel: "www.robarol.com",
     instagramHandle: "@robarol.yachts.automobiles",
     instagramUrl: "https://www.instagram.com/robarol.yachts.automobiles?utm_source=qr&igsh=MTd5enpvNnR4NzZ2bg==",
-    facebookUrl: "https://www.facebook.com/share/1GwiYxJVsW/"
+    facebookUrl: "https://www.facebook.com/share/1GwiYxJVsW/",
+    carousellUrl: "https://www.carousell.sg/u/robarol_finance/?source=me_page"
 };
 
 export const navigationLinks: NavigationLink[] = [

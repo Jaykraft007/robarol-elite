@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 
 import { useSiteData } from "../../modules/site-data/site-data.context";
-import { CloseIcon, MenuIcon } from "../ui/site-icon";
+import { buildWhatsAppLink } from "../../utils/inquiry-links";
+import { CarousellIcon, CloseIcon, FacebookIcon, InstagramIcon, MailIcon, MenuIcon, WhatsappIcon } from "../ui/site-icon";
 import { FloatingChatButton } from "./floating-chat-button";
 
 function navLinkClassName(isActive: boolean) {
@@ -38,6 +39,9 @@ export function SiteLayout() {
 
         return 0;
     });
+
+    const footerContactLinkClassName = "group flex min-w-0 items-center gap-2 rounded-[0.75rem] px-2 py-1.5 text-[13px] text-slate-600 transition duration-300 ease-out hover:bg-white/78 hover:text-slate-950 sm:text-sm";
+    const footerContactIconClassName = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-[#b54f32] shadow-[0_6px_14px_rgba(15,23,42,0.04)] transition duration-300 group-hover:border-[#b54f32]/35 group-hover:bg-[#fff7f3]";
 
     useEffect(() => {
         setIsMenuOpen(false);
@@ -207,25 +211,42 @@ export function SiteLayout() {
                             <h4 className="text-[11px] font-bold uppercase tracking-[0.22em] text-stone-500 sm:text-[12px]">
                                 Contact
                             </h4>
-                            <div className="mt-3 grid gap-1.5 text-[13px] text-slate-600 sm:text-sm">
-                                <a href={`mailto:${company.email}`} className="transition hover:text-slate-950">
-                                    {company.email}
+                            <div className="mt-2 grid gap-0.5">
+                                <a
+                                    href={buildWhatsAppLink(company.whatsappNumber, "Hello Robarol, I would like to make an inquiry.")}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className={footerContactLinkClassName}
+                                >
+                                    <span className={footerContactIconClassName}>
+                                        <WhatsappIcon className="h-3.5 w-3.5" />
+                                    </span>
+                                    <span className="min-w-0 truncate">+{company.whatsappNumber}</span>
                                 </a>
-                                <a href={`tel:${company.phone.replace(/\s+/g, "")}`} className="transition hover:text-slate-950">
-                                    {company.phone}
+                                <a href={`mailto:${company.email}`} className={footerContactLinkClassName}>
+                                    <span className={footerContactIconClassName}>
+                                        <MailIcon className="h-3.5 w-3.5" />
+                                    </span>
+                                    <span className="min-w-0 truncate">{company.email}</span>
                                 </a>
-                                <a href={company.websiteUrl} target="_blank" rel="noreferrer" className="transition hover:text-slate-950">
-                                    {company.websiteLabel}
+                                <a href={company.facebookUrl} target="_blank" rel="noreferrer" className={footerContactLinkClassName}>
+                                    <span className={footerContactIconClassName}>
+                                        <FacebookIcon className="h-3.5 w-3.5" />
+                                    </span>
+                                    <span className="min-w-0 truncate">Facebook</span>
                                 </a>
-                                <a href={company.instagramUrl} target="_blank" rel="noreferrer" className="transition hover:text-slate-950">
-                                    {company.instagramHandle}
+                                <a href={company.instagramUrl} target="_blank" rel="noreferrer" className={footerContactLinkClassName}>
+                                    <span className={footerContactIconClassName}>
+                                        <InstagramIcon className="h-3.5 w-3.5" />
+                                    </span>
+                                    <span className="min-w-0 truncate">{company.instagramHandle}</span>
                                 </a>
-                                <a href={company.facebookUrl} target="_blank" rel="noreferrer" className="transition hover:text-slate-950">
-                                    Facebook
+                                <a href={company.carousellUrl} target="_blank" rel="noreferrer" className={footerContactLinkClassName}>
+                                    <span className={footerContactIconClassName}>
+                                        <CarousellIcon className="h-3.5 w-3.5" />
+                                    </span>
+                                    <span className="min-w-0 truncate">Carousell</span>
                                 </a>
-                                <NavLink to="/contact" className="transition hover:text-slate-950">
-                                    Start inquiry
-                                </NavLink>
                             </div>
                         </div>
                     </div>

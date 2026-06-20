@@ -28,6 +28,7 @@ export interface CompanyProfile {
     instagramHandle: string;
     instagramUrl: string;
     facebookUrl: string;
+    carousellUrl: string;
 }
 
 export interface NavigationLink {
