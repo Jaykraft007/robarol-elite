@@ -3,8 +3,8 @@ import { NavLink } from "react-router";
 
 import { InquiryForm } from "../components/listings/inquiry-form";
 import { ListingCard } from "../components/listings/listing-card";
-import { ListingDetailsModal } from "../components/listings/listing-details-modal";
 import { SectionHeading } from "../components/ui/section-heading";
+import { DEFAULT_DESCRIPTION, usePageSeo } from "../modules/seo/seo";
 import { ArrowUpRightIcon, CarIcon, CheckIcon, PropertyIcon, YachtIcon } from "../components/ui/site-icon";
 import { useSiteData } from "../modules/site-data/site-data.context";
 import type { Listing, ListingCategory } from "../modules/site-data/site-data.types";
@@ -12,8 +12,13 @@ import type { Listing, ListingCategory } from "../modules/site-data/site-data.ty
 export function HomePage() {
     const { company, featuredListings, getListingsByCategory, isLoading } = useSiteData();
     const [activeCategory, setActiveCategory] = useState<"all" | ListingCategory>("all");
-    const [activeListing, setActiveListing] = useState<Listing | null>(null);
     const [inquiryListing, setInquiryListing] = useState<Listing | null>(null);
+
+    usePageSeo({
+        title: "Robarol | Luxury Cars, Yachts & Finance in Singapore",
+        description: DEFAULT_DESCRIPTION,
+        path: "/"
+    });
 
     if (!company) {
         return null;
@@ -54,7 +59,6 @@ export function HomePage() {
         : featuredListings.filter((listing) => listing.category === activeCategory)).slice(0, 6);
 
     const openInquiry = (listing: Listing) => {
-        setActiveListing(null);
         setInquiryListing(listing);
     };
 
@@ -93,9 +97,7 @@ export function HomePage() {
                             <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#ab6b54] sm:text-[11px]">
                                 DIRECT SOURCING & SUPPORT
                             </p>
-                            {/* <h1 className="font-hero-display mt-4 max-w-[12ch] text-[2.2rem] leading-[0.98] text-slate-950 sm:mt-5 sm:text-[3.45rem] lg:text-[4.4rem]">
-                                Robarol Yachts & Automobiles.
-                            </h1> */}
+                            <h1 className="sr-only">Robarol — luxury cars, yachts and finance in Singapore</h1>
                             <div className="mt-4 w-full max-w-[15.5rem] self-center sm:mt-5 sm:max-w-[21.5rem] md:self-start lg:max-w-[26rem] xl:max-w-[28rem]">
                                 <img
                                     src="/assets/robarol-logo.png"
@@ -257,7 +259,6 @@ export function HomePage() {
                                 <ListingCard
                                     key={listing.id}
                                     listing={listing}
-                                    onViewDetails={setActiveListing}
                                     onEnquire={openInquiry}
                                 />
                             ))}
@@ -321,12 +322,6 @@ export function HomePage() {
                     </div>
                 </div>
             </section>
-
-            <ListingDetailsModal
-                listing={activeListing}
-                onClose={() => setActiveListing(null)}
-                onEnquire={openInquiry}
-            />
 
             <InquiryForm
                 company={company}

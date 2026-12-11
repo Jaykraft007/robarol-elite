@@ -16,6 +16,7 @@ import { FitnessPage } from "../pages/fitness-page";
 import { FinancePage } from "../pages/finance-page";
 import { HomePage } from "../pages/home-page";
 import { InventoryPage } from "../pages/inventory-page";
+import { ListingDetailPage } from "../pages/listing-detail-page";
 import { NotFoundPage } from "../pages/not-found-page";
 import { ServicesPage } from "../pages/services-page";
 
@@ -46,6 +47,7 @@ export const router = createBrowserRouter([
         children: [
             { index: true, element: <HomePage /> },
             { path: "inventory", element: <InventoryPage /> },
+            { path: "inventory/:listingSlug", element: <ListingDetailPage /> },
             { path: "services", element: <ServicesPage /> },
             { path: "fitness", element: <FitnessPage /> },
             { path: "finance", element: <FinancePage /> },

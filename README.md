@@ -25,6 +25,10 @@ Monolith workspace for the Robarol frontend and Supabase-backed backend.
 - `npm run build`
 - `npm run seed`
 
+## SEO build
+
+The client build (`npm run build`) runs `client/scripts/prerender.mjs` after Vite. It reads the public listings from Supabase and generates one crawlable page per listing under `/inventory/<slug>`, a `sitemap.xml`, a `404.html`, and unique title, description, canonical, and structured-data tags for each public page. New or edited listings appear in search-facing pages on the next deploy. Runtime page titles and meta are kept in sync by `client/src/modules/seo/seo.ts`.
+
 ## Inquiry Emails
 
 Public inquiry forms submit through the Supabase Edge Function at `supabase/functions/submit-inquiry`.

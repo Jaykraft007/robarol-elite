@@ -1,5 +1,7 @@
+import { Link } from "react-router";
+
 import type { Listing } from "../../modules/site-data/site-data.types";
-import { formatListingPrice } from "../../modules/site-data/listing-helpers";
+import { formatListingPrice, getListingPath } from "../../modules/site-data/listing-helpers";
 import { ArrowUpRightIcon } from "../ui/site-icon";
 import {
     getListingDisplayDetails,
@@ -11,12 +13,11 @@ import {
 
 interface ListingCardProps {
     listing: Listing;
-    onViewDetails: (listing: Listing) => void;
     onEnquire: (listing: Listing) => void;
     variant?: "featured" | "compact";
 }
 
-export function ListingCard({ listing, onViewDetails, onEnquire, variant = "featured" }: ListingCardProps) {
+export function ListingCard({ listing, onEnquire, variant = "featured" }: ListingCardProps) {
     const categoryMeta = listingCategoryMeta[listing.category];
     const inquiryLabel = getListingInquiryLabel(listing);
     const detailItems = getListingDisplayDetails(listing).slice(0, variant === "compact" ? 2 : 3);
@@ -71,7 +72,7 @@ export function ListingCard({ listing, onViewDetails, onEnquire, variant = "feat
                 <div className="flex flex-1 flex-col p-3.5 sm:p-4">
                     <div className="min-w-0">
                         <h3 className="font-hero-display text-[1.02rem] leading-[1.1] text-slate-950 sm:text-[1.18rem]">
-                            {listing.title}
+                            <Link to={getListingPath(listing)} className="hover:text-[#b54f32]">{listing.title}</Link>
                         </h3>
                     </div>
 
@@ -107,14 +108,13 @@ export function ListingCard({ listing, onViewDetails, onEnquire, variant = "feat
 
                     <div className="mt-auto pt-3.5 sm:pt-4">
                         <div className="flex gap-2">
-                            <button
-                                type="button"
-                                onClick={() => onViewDetails(listing)}
+                            <Link
+                                to={getListingPath(listing)}
                                 className="group/details inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-2.5 text-[13px] font-semibold text-slate-900 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-stone-900 hover:bg-stone-50"
                             >
                                 Details
                                 <ArrowUpRightIcon className="h-3.5 w-3.5 transition duration-300 group-hover/details:-translate-y-0.5 group-hover/details:translate-x-0.5" />
-                            </button>
+                            </Link>
                             <button
                                 type="button"
                                 onClick={() => onEnquire(listing)}
@@ -132,7 +132,7 @@ export function ListingCard({ listing, onViewDetails, onEnquire, variant = "feat
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
                     <div className="min-w-0">
                         <h3 className="font-hero-display text-[1.12rem] leading-[1.08] text-slate-950 sm:text-[1.34rem]">
-                            {listing.title}
+                            <Link to={getListingPath(listing)} className="hover:text-[#b54f32]">{listing.title}</Link>
                         </h3>
                     </div>
 
@@ -173,14 +173,13 @@ export function ListingCard({ listing, onViewDetails, onEnquire, variant = "feat
 
                     <div className="mt-auto pt-4 sm:pt-4">
                         <div className="flex gap-2 sm:gap-2.5">
-                            <button
-                                type="button"
-                                onClick={() => onViewDetails(listing)}
+                            <Link
+                                to={getListingPath(listing)}
                                 className="group/details inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-stone-300 bg-white px-4 py-2.5 text-[13px] font-semibold text-slate-900 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-stone-900 hover:bg-stone-50 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
                             >
                                 Details
                                 <ArrowUpRightIcon className="h-4 w-4 transition duration-300 group-hover/details:-translate-y-0.5 group-hover/details:translate-x-0.5" />
-                            </button>
+                            </Link>
                             <button
                                 type="button"
                                 onClick={() => onEnquire(listing)}

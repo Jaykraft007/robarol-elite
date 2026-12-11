@@ -3,7 +3,6 @@ import { NavLink, useSearchParams } from "react-router";
 
 import { InquiryForm } from "../components/listings/inquiry-form";
 import { ListingCard } from "../components/listings/listing-card";
-import { ListingDetailsModal } from "../components/listings/listing-details-modal";
 import {
     getListingDisplayDetails,
     getListingDisplayStatusLabel,
@@ -13,7 +12,8 @@ import {
 } from "../components/listings/listing-meta";
 import { ArrowUpRightIcon, SearchIcon } from "../components/ui/site-icon";
 import { useSiteData } from "../modules/site-data/site-data.context";
-import { formatListingPrice } from "../modules/site-data/listing-helpers";
+import { formatListingPrice, getListingPath } from "../modules/site-data/listing-helpers";
+import { SITE_URL, usePageSeo } from "../modules/seo/seo";
 import type { Listing, ListingCategory, ListingStatus } from "../modules/site-data/site-data.types";
 
 export function InventoryPage() {
@@ -26,7 +26,6 @@ export function InventoryPage() {
     const [selectedCategory, setSelectedCategory] = useState<"all" | ListingCategory>(defaultCategory);
     const [selectedStatus, setSelectedStatus] = useState<"all" | ListingStatus>("all");
     const [searchTerm, setSearchTerm] = useState("");
-    const [activeListing, setActiveListing] = useState<Listing | null>(null);
     const [inquiryListing, setInquiryListing] = useState<Listing | null>(null);
 
     useEffect(() => {
@@ -57,6 +56,25 @@ export function InventoryPage() {
         );
     }, [categoryListings, searchTerm, selectedStatus]);
 
+    usePageSeo({
+        title: "Cars, Yachts & Properties for Sale in Singapore | Robarol",
+        description:
+            "Browse verified automobiles, yachts and properties in Singapore with clear asking prices and direct inquiry. Finance support available for selected purchases.",
+        path: "/inventory",
+        jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "Robarol listings in Singapore",
+            numberOfItems: listings.length,
+            itemListElement: listings.slice(0, 50).map((listing, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                url: `${SITE_URL}${getListingPath(listing)}`,
+                name: listing.title
+            }))
+        }
+    });
+
     const featuredListing = useMemo(() => {
         const prioritized = listings.filter((listing) => listing.featured);
         return prioritized[0] ?? listings[0] ?? null;
@@ -75,7 +93,6 @@ export function InventoryPage() {
     const featuredInquiryLabel = featuredListing ? getListingInquiryLabel(featuredListing) : "Send Inquiry";
 
     const openInquiry = (listing: Listing) => {
-        setActiveListing(null);
         setInquiryListing(listing);
     };
 
@@ -249,14 +266,13 @@ export function InventoryPage() {
                                                 </div>
 
                                                 <div className="mt-auto flex flex-col gap-2.5 pt-5 sm:flex-row">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => setActiveListing(featuredListing)}
+                                                    <NavLink
+                                                        to={getListingPath(featuredListing)}
                                                         className="group/details inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-stone-900 hover:bg-stone-50"
                                                     >
                                                         Details
                                                         <ArrowUpRightIcon className="h-4 w-4 transition duration-300 group-hover/details:-translate-y-0.5 group-hover/details:translate-x-0.5" />
-                                                    </button>
+                                                    </NavLink>
                                                     <button
                                                         type="button"
                                                         onClick={() => openInquiry(featuredListing)}
@@ -292,7 +308,6 @@ export function InventoryPage() {
                                             <ListingCard
                                                 key={listing.id}
                                                 listing={listing}
-                                                onViewDetails={setActiveListing}
                                                 onEnquire={openInquiry}
                                                 variant="compact"
                                             />
@@ -342,12 +357,6 @@ export function InventoryPage() {
                     </div>
                 </div>
             </section>
-
-            <ListingDetailsModal
-                listing={activeListing}
-                onClose={() => setActiveListing(null)}
-                onEnquire={openInquiry}
-            />
 
             {company ? (
                 <InquiryForm

@@ -1,6 +1,15 @@
 import { NavLink } from "react-router";
 
+import { usePageSeo } from "../modules/seo/seo";
+
 export function NotFoundPage() {
+    usePageSeo({
+        title: "Page Not Found | Robarol",
+        description: "This page could not be found. Browse Robarol listings for cars, yachts and properties in Singapore.",
+        path: "/404",
+        noindex: true
+    });
+
     return (
         <section className="flex min-h-[70vh] items-center justify-center px-6 py-20">
             <div className="w-full max-w-2xl rounded-[2rem] border border-stone-200 bg-white p-8 text-center shadow-[0_16px_44px_rgba(15,23,42,0.06)] sm:p-10">

@@ -166,6 +166,40 @@ export function sortListingsForPublic(listings: Listing[]) {
     });
 }
 
+export function slugifyListingTitle(title: string) {
+    return title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 80)
+        .replace(/-+$/g, "");
+}
+
+export function getListingSlug(listing: Pick<Listing, "id" | "title">) {
+    const titleSlug = slugifyListingTitle(listing.title) || "listing";
+
+    return `${titleSlug}-${listing.id.replace(/[^a-z0-9]/gi, "").slice(0, 8).toLowerCase()}`;
+}
+
+export function getListingPath(listing: Pick<Listing, "id" | "title">) {
+    return `/inventory/${getListingSlug(listing)}`;
+}
+
+export function getListingSeoTitle(listing: Pick<Listing, "specs" | "title">) {
+    const year = listing.specs.year?.match(/\d{4}/)?.[0];
+    const yearPart = year && !listing.title.includes(year) ? ` (${year})` : "";
+
+    return `${listing.title}${yearPart} for Sale in Singapore`;
+}
+
+export function findListingBySlug(listings: Listing[], slug: string | undefined) {
+    if (!slug) {
+        return null;
+    }
+
+    return listings.find((listing) => listing.id === slug || getListingSlug(listing) === slug) ?? null;
+}
+
 export function formatAdminUpdatedAt(value: string) {
     return new Intl.DateTimeFormat("en-GB", {
         day: "2-digit",

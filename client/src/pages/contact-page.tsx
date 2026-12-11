@@ -6,6 +6,7 @@ import { ApiError } from "../modules/core/api-client";
 import { turnstileSiteKey } from "../modules/core/env";
 import { formatListingPrice } from "../modules/site-data/listing-helpers";
 import { useSiteData } from "../modules/site-data/site-data.context";
+import { usePageSeo } from "../modules/seo/seo";
 import { buildWhatsAppLink, createInquiryMessage } from "../utils/inquiry-links";
 
 interface ContactFormState {
@@ -29,6 +30,13 @@ function createInitialContactFormState(): ContactFormState {
 }
 
 export function ContactPage() {
+    usePageSeo({
+        title: "Contact Robarol | Car, Yacht & Finance Inquiries in Singapore",
+        description:
+            "Contact Robarol in Singapore for automobile and yacht inquiries, finance and loan support, business assistance, or visa and relocation support.",
+        path: "/contact"
+    });
+
     const { company, createInquiry, listings } = useSiteData();
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);

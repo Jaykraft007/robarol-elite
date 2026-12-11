@@ -1,6 +1,7 @@
 import { NavLink } from "react-router";
 
 import { ArrowUpRightIcon, BriefcaseIcon, CarIcon, PropertyIcon, WalletIcon } from "../components/ui/site-icon";
+import { usePageSeo } from "../modules/seo/seo";
 
 const financeCards = [
     {
@@ -21,6 +22,13 @@ const financeCards = [
 ] as const;
 
 export function FinancePage() {
+    usePageSeo({
+        title: "Car & Yacht Loans in Singapore | Finance Support | Robarol",
+        description:
+            "Finance support for selected automobile, yacht, property, business and personal loan inquiries in Singapore. Start a direct finance inquiry with Robarol.",
+        path: "/finance"
+    });
+
     return (
         <>
             <section className="pt-2.5 sm:pt-4">

@@ -1,6 +1,7 @@
 import { NavLink } from "react-router";
 
 import { ArrowUpRightIcon, BriefcaseIcon, CarIcon, GlobeIcon, WalletIcon } from "../components/ui/site-icon";
+import { usePageSeo } from "../modules/seo/seo";
 
 interface ServiceCard {
     title: string;
@@ -45,6 +46,13 @@ const serviceCards: ServiceCard[] = [
 ] as const;
 
 export function ServicesPage() {
+    usePageSeo({
+        title: "Services — Yachts, Automobiles, Finance & Visa Support | Robarol",
+        description:
+            "Direct sourcing and support for automobile and yacht inquiries, plus business development, finance and loans, and visa support for foreigners in Singapore.",
+        path: "/services"
+    });
+
     return (
         <>
             <section className="pt-2.5 sm:pt-4">

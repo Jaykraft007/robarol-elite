@@ -2,6 +2,7 @@ import { NavLink } from "react-router";
 
 import { ArrowUpRightIcon, CheckIcon, WhatsappIcon } from "../components/ui/site-icon";
 import { useSiteData } from "../modules/site-data/site-data.context";
+import { usePageSeo } from "../modules/seo/seo";
 import { buildWhatsAppLink } from "../utils/inquiry-links";
 
 const trainingPrograms = [
@@ -44,6 +45,13 @@ const trainingHighlights = [
 ] as const;
 
 export function FitnessPage() {
+    usePageSeo({
+        title: "Personal Fitness Training & Swimming Coaching | Robarol",
+        description:
+            "One-to-one personal training and swimming coaching in Singapore: model training, regular training, competitive swimming and beginner swimming sessions.",
+        path: "/fitness"
+    });
+
     const { company } = useSiteData();
     const whatsappLink = company
         ? buildWhatsAppLink(company.whatsappNumber, "Hello Robarol, I would like to inquire about fitness training and swimming coaching.")

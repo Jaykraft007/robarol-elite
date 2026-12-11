@@ -2,8 +2,16 @@ import { NavLink } from "react-router";
 
 import { PageHero } from "../components/ui/page-hero";
 import { useSiteData } from "../modules/site-data/site-data.context";
+import { usePageSeo } from "../modules/seo/seo";
 
 export function AboutPage() {
+    usePageSeo({
+        title: "About Robarol (Lats) | Yachts, Automobiles & Finance, Singapore",
+        description:
+            "Meet Robarol in Singapore: direct support for yacht and automobile purchases, finance and loan guidance, business development, and visa and PR support.",
+        path: "/about"
+    });
+
     const { company } = useSiteData();
 
     if (!company) {
