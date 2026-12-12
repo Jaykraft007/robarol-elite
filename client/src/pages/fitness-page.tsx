@@ -2,7 +2,8 @@ import { NavLink } from "react-router";
 
 import { ArrowUpRightIcon, CheckIcon, WhatsappIcon } from "../components/ui/site-icon";
 import { useSiteData } from "../modules/site-data/site-data.context";
-import { usePageSeo } from "../modules/seo/seo";
+import { FaqSection } from "../components/ui/faq-section";
+import { buildFaqJsonLd, usePageSeo, type FaqItem } from "../modules/seo/seo";
 import { buildWhatsAppLink } from "../utils/inquiry-links";
 
 const trainingPrograms = [
@@ -44,12 +45,36 @@ const trainingHighlights = [
     "Direct inquiry for pricing, availability and scheduling"
 ] as const;
 
+const fitnessFaqs: FaqItem[] = [
+    {
+        question: "Which fitness and swimming programs does Robarol offer?",
+        answer:
+            "Robarol offers model personal training, regular personal training, competitive swimming coaching, and beginner swimming sessions. Each program is a one-to-one service tailored to your current level and goal."
+    },
+    {
+        question: "What are the training rates?",
+        answer:
+            "Regular personal training is $90 per hour, model personal training is $200 per hour, competitive swimming is $250 per hour, and beginner swimming is $350 for 5 sessions. Confirm availability and scheduling when you inquire."
+    },
+    {
+        question: "Can swimming support be included with personal training?",
+        answer:
+            "Yes. Swimming support can be included where needed. Tell Robarol the fitness goal you want first, and your current level, so the next step can be guided."
+    },
+    {
+        question: "How do I start training or swimming coaching?",
+        answer:
+            "Send an inquiry through the contact page or WhatsApp. Share the program you want, your current level, your preferred schedule, and any goal you have in mind."
+    }
+];
+
 export function FitnessPage() {
     usePageSeo({
         title: "Personal Fitness Training & Swimming Coaching | Robarol",
         description:
             "One-to-one personal training and swimming coaching in Singapore: model training, regular training, competitive swimming and beginner swimming sessions.",
-        path: "/fitness"
+        path: "/fitness",
+        jsonLd: buildFaqJsonLd(fitnessFaqs)
     });
 
     const { company } = useSiteData();
@@ -260,6 +285,8 @@ export function FitnessPage() {
                             </div>
                         </article>
                     </div>
+
+                    <FaqSection items={fitnessFaqs} />
                 </div>
             </section>
         </>

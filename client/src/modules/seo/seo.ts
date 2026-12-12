@@ -46,6 +46,26 @@ function upsertCanonical(href: string) {
     element.href = href;
 }
 
+export interface FaqItem {
+    question: string;
+    answer: string;
+}
+
+export function buildFaqJsonLd(items: FaqItem[]) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: items.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: item.answer
+            }
+        }))
+    };
+}
+
 export function usePageSeo({ title, description = DEFAULT_DESCRIPTION, path, image, type = "website", noindex = false, jsonLd }: PageSeoOptions) {
     const jsonLdText = jsonLd ? JSON.stringify(jsonLd) : null;
 

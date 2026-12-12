@@ -1,7 +1,8 @@
 import { NavLink } from "react-router";
 
 import { ArrowUpRightIcon, BriefcaseIcon, CarIcon, PropertyIcon, WalletIcon } from "../components/ui/site-icon";
-import { usePageSeo } from "../modules/seo/seo";
+import { FaqSection } from "../components/ui/faq-section";
+import { buildFaqJsonLd, usePageSeo, type FaqItem } from "../modules/seo/seo";
 
 const financeCards = [
     {
@@ -21,12 +22,36 @@ const financeCards = [
     }
 ] as const;
 
+const financeFaqs: FaqItem[] = [
+    {
+        question: "Can Robarol help finance a car or yacht I buy from Robarol?",
+        answer:
+            "Yes. Robarol provides finance support for selected automobile and yacht purchases, including listings shown on this website. Send an inquiry with the listing you want, and Robarol will guide the next steps."
+    },
+    {
+        question: "What should I prepare for a finance inquiry?",
+        answer:
+            "Share the listing or loan type, the loan amount or tenure you have in mind if you know it, and your contact details. A lender will normally ask for identification and income documents before approving a loan, and final approval always depends on the lender."
+    },
+    {
+        question: "Do you support home, business, and personal loans?",
+        answer:
+            "Robarol offers support for selected home loan, business loan, and personal loan inquiries, as well as car and yacht loans. Describe the type of financing you need when you send your inquiry."
+    },
+    {
+        question: "How do I start a finance inquiry?",
+        answer:
+            "Use the contact form, WhatsApp, or phone on the contact page. Mention the listing name for a car or yacht purchase, or the loan type and amount you are asking about."
+    }
+];
+
 export function FinancePage() {
     usePageSeo({
         title: "Car & Yacht Loans in Singapore | Finance Support | Robarol",
         description:
             "Finance support for selected automobile, yacht, property, business and personal loan inquiries in Singapore. Start a direct finance inquiry with Robarol.",
-        path: "/finance"
+        path: "/finance",
+        jsonLd: buildFaqJsonLd(financeFaqs)
     });
 
     return (
@@ -107,6 +132,8 @@ export function FinancePage() {
                             Contact Desk
                         </NavLink>
                     </div>
+
+                    <FaqSection items={financeFaqs} />
                 </div>
             </section>
         </>

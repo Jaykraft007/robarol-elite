@@ -1,7 +1,8 @@
 import { NavLink } from "react-router";
 
 import { ArrowUpRightIcon, BriefcaseIcon, CarIcon, GlobeIcon, WalletIcon } from "../components/ui/site-icon";
-import { usePageSeo } from "../modules/seo/seo";
+import { FaqSection } from "../components/ui/faq-section";
+import { buildFaqJsonLd, usePageSeo, type FaqItem } from "../modules/seo/seo";
 
 interface ServiceCard {
     title: string;
@@ -16,25 +17,29 @@ const serviceCards: ServiceCard[] = [
         title: "Yachts & Automobiles",
         description: "Direct sourcing and support for selected automobile and yacht inquiries.",
         Icon: CarIcon,
-        className: "lg:col-span-7"
+        className: "lg:col-span-7",
+        to: "/inventory"
     },
     {
         title: "Business Development",
         description: "Business guidance and support around selected commercial opportunities.",
         Icon: BriefcaseIcon,
-        className: "lg:col-span-5"
+        className: "lg:col-span-5",
+        to: "/contact"
     },
     {
         title: "Finance & Loans",
         description: "Finance support for home, business, personal, car and yacht requests.",
         Icon: WalletIcon,
-        className: "lg:col-span-5"
+        className: "lg:col-span-5",
+        to: "/finance"
     },
     {
         title: "Visa & PR Support",
         description: "Visa, employment pass, PR and foreign business setup support.",
         Icon: GlobeIcon,
-        className: "lg:col-span-7"
+        className: "lg:col-span-7",
+        to: "/contact"
     },
     {
         title: "Swimming Coaching and Fitness Training",
@@ -45,12 +50,36 @@ const serviceCards: ServiceCard[] = [
     }
 ] as const;
 
+const serviceFaqs: FaqItem[] = [
+    {
+        question: "What can Robarol source for me?",
+        answer:
+            "Robarol provides direct sourcing and support for selected automobiles and yachts. You can browse current listings on this website, or send an inquiry describing what you are looking for."
+    },
+    {
+        question: "Can Robarol help with finance for a purchase?",
+        answer:
+            "Yes. Robarol offers finance and loan support for selected home, business, personal, car, and yacht requests. Start with the finance page or send an inquiry with the listing or loan type you have in mind."
+    },
+    {
+        question: "Do you support foreigners with visas and business setup?",
+        answer:
+            "Robarol supports foreigners with visa, employment pass, PR, and foreign business setup inquiries. Send your situation and goals through the contact page so Robarol can guide the next step."
+    },
+    {
+        question: "How do I start an inquiry?",
+        answer:
+            "Use the contact form, WhatsApp, or phone details on the contact page. Include the listing name for a specific car or yacht, or a short description of the support you need."
+    }
+];
+
 export function ServicesPage() {
     usePageSeo({
         title: "Services — Yachts, Automobiles, Finance & Visa Support | Robarol",
         description:
             "Direct sourcing and support for automobile and yacht inquiries, plus business development, finance and loans, and visa support for foreigners in Singapore.",
-        path: "/services"
+        path: "/services",
+        jsonLd: buildFaqJsonLd(serviceFaqs)
     });
 
     return (
@@ -100,6 +129,17 @@ export function ServicesPage() {
                                 <p className="mt-2.5 max-w-[32ch] text-sm leading-6 text-slate-600">
                                     {description}
                                 </p>
+                                {to && title !== "Swimming Coaching and Fitness Training" ? (
+                                    <div className="mt-4">
+                                        <NavLink
+                                            to={to}
+                                            className="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-950 hover:bg-stone-50"
+                                        >
+                                            {title === "Yachts & Automobiles" ? "View Listings" : title === "Finance & Loans" ? "Finance Support" : "Send Inquiry"}
+                                            <ArrowUpRightIcon className="h-4 w-4" />
+                                        </NavLink>
+                                    </div>
+                                ) : null}
                                 {title === "Swimming Coaching and Fitness Training" ? (
                                     <>
                                         <div className="mt-4 flex flex-wrap gap-2">
@@ -150,6 +190,8 @@ export function ServicesPage() {
                             Contact Robarol
                         </NavLink>
                     </div>
+
+                    <FaqSection items={serviceFaqs} />
                 </div>
             </section>
         </>

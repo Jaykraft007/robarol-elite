@@ -64,6 +64,38 @@ export function AboutPage() {
                 </div>
             </section>
 
+            <section className="pb-10 pt-2 sm:pb-14">
+                <div className="mx-auto w-[min(1200px,calc(100%-1rem))] sm:w-[min(1200px,calc(100%-1.5rem))]">
+                    <div className="rounded-[1.45rem] border border-stone-200 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(249,246,240,0.94))] p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)] sm:p-8">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-stone-500">How Robarol Works</p>
+                        <h2 className="font-display mt-3 text-3xl leading-tight text-slate-950 sm:text-4xl">
+                            Browse, inquire, and discuss the details directly.
+                        </h2>
+                        <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">
+                            Robarol serves private and commercial clients in Singapore by phone, WhatsApp, and email. Start from a{" "}
+                            <NavLink to="/inventory" className="font-medium text-slate-900 underline-offset-4 hover:underline">current listing</NavLink>, ask about{" "}
+                            <NavLink to="/finance" className="font-medium text-slate-900 underline-offset-4 hover:underline">finance support</NavLink>, or send a{" "}
+                            <NavLink to="/contact" className="font-medium text-slate-900 underline-offset-4 hover:underline">direct inquiry</NavLink>{" "}
+                            for sourcing, business, visa, or{" "}
+                            <NavLink to="/fitness" className="font-medium text-slate-900 underline-offset-4 hover:underline">training</NavLink> support.
+                        </p>
+                        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                            {[
+                                ["1", "Pick a listing or service", "Choose a car, yacht, property, loan, visa, or training request to start from."],
+                                ["2", "Send the details", "Share the listing name, loan type, or your goal so the inquiry is easy to action."],
+                                ["3", "Confirm next steps", "Discuss price, financing, availability, and scheduling directly with Robarol."]
+                            ].map(([step, title, text]) => (
+                                <div key={step} className="rounded-[1.25rem] border border-stone-200/70 bg-white/85 p-4 shadow-[0_8px_20px_rgba(15,23,42,0.04)]">
+                                    <p className="text-sm font-semibold text-[#b54f32]">{step}.</p>
+                                    <h3 className="mt-1.5 text-base font-semibold text-slate-950">{title}</h3>
+                                    <p className="mt-1.5 text-sm leading-6 text-slate-600">{text}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <section className="pb-10 sm:pb-16">
                 <div className="mx-auto w-[min(1200px,calc(100%-1rem))] rounded-[1.45rem] border border-stone-200 bg-white p-4 shadow-[0_12px_32px_rgba(15,23,42,0.05)] sm:w-[min(1200px,calc(100%-1.5rem))] sm:rounded-[2rem] sm:p-8 sm:shadow-[0_16px_44px_rgba(15,23,42,0.06)]">
                     <div className="grid gap-5 md:grid-cols-3">

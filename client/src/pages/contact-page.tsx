@@ -228,6 +228,27 @@ export function ContactPage() {
                             </div>
                         </div>
 
+                        <div className="mt-4 border-t border-stone-200/80 pt-4">
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-stone-500">
+                                Serving Singapore
+                            </p>
+                            <p className="mt-2 text-[13px] leading-5 text-slate-600">
+                                Robarol serves private and commercial clients in Singapore by phone at {company.phone}, WhatsApp, and email at {company.email}. Use any of these channels for listings, finance, business, visa, or training inquiries.
+                            </p>
+                        </div>
+
+                        <div className="mt-4 border-t border-stone-200/80 pt-4">
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-stone-500">
+                                Before You Inquire
+                            </p>
+                            <ul className="mt-3 grid gap-2 text-[13px] leading-5 text-slate-600">
+                                <li>For a car, yacht, or property, include the listing name and asking price you saw.</li>
+                                <li>For finance, include the listing or loan type and the amount you have in mind, if known.</li>
+                                <li>For training, include the program, your current level, and your preferred schedule.</li>
+                                <li>For visa or business support, briefly share your situation and your goal.</li>
+                            </ul>
+                        </div>
+
                         <div className="mt-4 grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2.5">
                             <a
                                 href={company.instagramUrl}

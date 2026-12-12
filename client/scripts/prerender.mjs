@@ -308,6 +308,96 @@ function writePage(path, html) {
     writeFileSync(filePath, html, "utf8");
 }
 
+// Keep these FAQ lists in sync with the matching page component.
+const serviceFaqs = [
+    {
+        question: "What can Robarol source for me?",
+        answer:
+            "Robarol provides direct sourcing and support for selected automobiles and yachts. You can browse current listings on this website, or send an inquiry describing what you are looking for."
+    },
+    {
+        question: "Can Robarol help with finance for a purchase?",
+        answer:
+            "Yes. Robarol offers finance and loan support for selected home, business, personal, car, and yacht requests. Start with the finance page or send an inquiry with the listing or loan type you have in mind."
+    },
+    {
+        question: "Do you support foreigners with visas and business setup?",
+        answer:
+            "Robarol supports foreigners with visa, employment pass, PR, and foreign business setup inquiries. Send your situation and goals through the contact page so Robarol can guide the next step."
+    },
+    {
+        question: "How do I start an inquiry?",
+        answer:
+            "Use the contact form, WhatsApp, or phone details on the contact page. Include the listing name for a specific car or yacht, or a short description of the support you need."
+    }
+];
+
+const financeFaqs = [
+    {
+        question: "Can Robarol help finance a car or yacht I buy from Robarol?",
+        answer:
+            "Yes. Robarol provides finance support for selected automobile and yacht purchases, including listings shown on this website. Send an inquiry with the listing you want, and Robarol will guide the next steps."
+    },
+    {
+        question: "What should I prepare for a finance inquiry?",
+        answer:
+            "Share the listing or loan type, the loan amount or tenure you have in mind if you know it, and your contact details. A lender will normally ask for identification and income documents before approving a loan, and final approval always depends on the lender."
+    },
+    {
+        question: "Do you support home, business, and personal loans?",
+        answer:
+            "Robarol offers support for selected home loan, business loan, and personal loan inquiries, as well as car and yacht loans. Describe the type of financing you need when you send your inquiry."
+    },
+    {
+        question: "How do I start a finance inquiry?",
+        answer:
+            "Use the contact form, WhatsApp, or phone on the contact page. Mention the listing name for a car or yacht purchase, or the loan type and amount you are asking about."
+    }
+];
+
+const fitnessFaqs = [
+    {
+        question: "Which fitness and swimming programs does Robarol offer?",
+        answer:
+            "Robarol offers model personal training, regular personal training, competitive swimming coaching, and beginner swimming sessions. Each program is a one-to-one service tailored to your current level and goal."
+    },
+    {
+        question: "What are the training rates?",
+        answer:
+            "Regular personal training is $90 per hour, model personal training is $200 per hour, competitive swimming is $250 per hour, and beginner swimming is $350 for 5 sessions. Confirm availability and scheduling when you inquire."
+    },
+    {
+        question: "Can swimming support be included with personal training?",
+        answer:
+            "Yes. Swimming support can be included where needed. Tell Robarol the fitness goal you want first, and your current level, so the next step can be guided."
+    },
+    {
+        question: "How do I start training or swimming coaching?",
+        answer:
+            "Send an inquiry through the contact page or WhatsApp. Share the program you want, your current level, your preferred schedule, and any goal you have in mind."
+    }
+];
+
+function faqJsonLd(items) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: items.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: { "@type": "Answer", text: item.answer }
+        }))
+    };
+}
+
+function faqBodyHtml(items) {
+    const entries = items
+        .map((item) => `<dt>${escapeHtml(item.question)}</dt><dd>${escapeHtml(item.answer)}</dd>`)
+        .join("");
+
+    return `<h2>Frequently asked questions</h2><dl>${entries}</dl>`;
+}
+
 function staticPages(listings) {
     const featured = listings.filter((listing) => listing.status === "available").slice(0, 12);
 
@@ -344,35 +434,38 @@ function staticPages(listings) {
             title: "Services — Yachts, Automobiles, Finance & Visa Support | Robarol",
             description:
                 "Direct sourcing and support for automobile and yacht inquiries, plus business development, finance and loans, and visa support for foreigners in Singapore.",
-            bodyHtml: `<main><h1>Sourcing and follow-through.</h1><p>Direct sourcing and support for selected automobile, yacht, business and fitness inquiries.</p><h2>Yachts &amp; Automobiles</h2><p>Direct sourcing and support for selected automobile and yacht inquiries. <a href="/inventory">View listings</a></p><h2>Business Development</h2><p>Business guidance and support around selected commercial opportunities.</p><h2>Finance &amp; Loans</h2><p>Finance support for home, business, personal, car and yacht requests. <a href="/finance">Finance support</a></p><h2>Visa &amp; PR Support</h2><p>Visa, employment pass, PR and foreign business setup support.</p><p><a href="/contact">Start an inquiry</a></p></main>`
+            jsonLd: faqJsonLd(serviceFaqs),
+            bodyHtml: `<main><h1>Sourcing and follow-through.</h1><p>Direct sourcing and support for selected automobile, yacht, business and fitness inquiries.</p><h2>Yachts &amp; Automobiles</h2><p>Direct sourcing and support for selected automobile and yacht inquiries. <a href="/inventory">View listings</a></p><h2>Business Development</h2><p>Business guidance and support around selected commercial opportunities.</p><h2>Finance &amp; Loans</h2><p>Finance support for home, business, personal, car and yacht requests. <a href="/finance">Finance support</a></p><h2>Visa &amp; PR Support</h2><p>Visa, employment pass, PR and foreign business setup support.</p><p><a href="/contact">Start an inquiry</a> · <a href="/fitness">Fitness training</a></p>${faqBodyHtml(serviceFaqs)}</main>`
         },
         {
             path: "/finance",
             title: "Car & Yacht Loans in Singapore | Finance Support | Robarol",
             description:
                 "Finance support for selected automobile, yacht, property, business and personal loan inquiries in Singapore. Start a direct finance inquiry with Robarol.",
-            bodyHtml: `<main><h1>Start a finance inquiry.</h1><p>Finance support for selected automobile, property and business inquiries.</p><h2>Cars &amp; Yachts Loans</h2><p>Finance support for selected automobile and yacht purchases. <a href="/inventory">Browse listings</a></p><h2>Home Loans</h2><p>Support for selected home loan inquiries and next-step guidance.</p><h2>Business &amp; Personal Loans</h2><p>A direct route for business and personal finance discussions.</p><p><a href="/contact">Start a finance inquiry</a></p></main>`
+            jsonLd: faqJsonLd(financeFaqs),
+            bodyHtml: `<main><h1>Start a finance inquiry.</h1><p>Finance support for selected automobile, property and business inquiries.</p><h2>Cars &amp; Yachts Loans</h2><p>Finance support for selected automobile and yacht purchases. <a href="/inventory">Browse listings</a></p><h2>Home Loans</h2><p>Support for selected home loan inquiries and next-step guidance.</p><h2>Business &amp; Personal Loans</h2><p>A direct route for business and personal finance discussions.</p><p><a href="/contact">Start a finance inquiry</a></p>${faqBodyHtml(financeFaqs)}</main>`
         },
         {
             path: "/fitness",
             title: "Personal Fitness Training & Swimming Coaching | Robarol",
             description:
                 "One-to-one personal training and swimming coaching in Singapore: model training, regular training, competitive swimming and beginner swimming sessions.",
-            bodyHtml: `<main><h1>Personal fitness training with swimming support.</h1><p>Model personal training, regular personal training, competitive swimming and beginner swimming sessions with direct inquiry for availability and scheduling.</p><p><a href="/contact">Inquire about training</a></p></main>`
+            jsonLd: faqJsonLd(fitnessFaqs),
+            bodyHtml: `<main><h1>Personal fitness training with swimming support.</h1><p>Model personal training ($200/hr), regular personal training ($90/hr), competitive swimming ($250/hr), and beginner swimming ($350 for 5 sessions) with direct inquiry for availability and scheduling.</p><p><a href="/contact">Inquire about training</a></p>${faqBodyHtml(fitnessFaqs)}</main>`
         },
         {
             path: "/about",
             title: "About Robarol (Lats) | Yachts, Automobiles & Finance, Singapore",
             description:
                 "Meet Robarol in Singapore: direct support for yacht and automobile purchases, finance and loan guidance, business development, and visa and PR support.",
-            bodyHtml: `<main><h1>Lats (Robarol)</h1><p>Yachts &amp; automobiles, finance &amp; loans, business development and support for foreigners.</p><p>Robarol supports yacht and automobile clients with business consulting, finance and loan guidance, plus visa, PR and foreigner business setup support.</p><p><a href="/inventory">View listings</a> · <a href="/contact">Contact Robarol</a></p></main>`
+            bodyHtml: `<main><h1>Lats (Robarol)</h1><p>Yachts &amp; automobiles, finance &amp; loans, business development and support for foreigners.</p><p>Robarol supports yacht and automobile clients with business consulting, finance and loan guidance, plus visa, PR and foreigner business setup support.</p><h2>How Robarol works</h2><p>Robarol serves private and commercial clients in Singapore by phone, WhatsApp, and email. Pick a listing or service, send the details, then confirm next steps directly with Robarol.</p><p><a href="/inventory">View listings</a> · <a href="/finance">Finance support</a> · <a href="/fitness">Fitness training</a> · <a href="/contact">Contact Robarol</a></p></main>`
         },
         {
             path: "/contact",
             title: "Contact Robarol | Car, Yacht & Finance Inquiries in Singapore",
             description:
                 "Contact Robarol in Singapore for automobile and yacht inquiries, finance and loan support, business assistance, or visa and relocation support.",
-            bodyHtml: `<main><h1>Contact &amp; inquiry.</h1><p>Email <a href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a> or call <a href="tel:+6580868730">${COMPANY_PHONE_DISPLAY}</a>.</p><p><a href="https://wa.me/${COMPANY_WHATSAPP}" target="_blank" rel="noreferrer">Message on WhatsApp</a> · <a href="/inventory">Browse listings</a></p></main>`
+            bodyHtml: `<main><h1>Contact &amp; inquiry.</h1><p>Robarol serves private and commercial clients in Singapore by phone, WhatsApp, and email. Email <a href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a> or call <a href="tel:+6580868730">${COMPANY_PHONE_DISPLAY}</a>.</p><h2>Before you inquire</h2><ul><li>For a car, yacht, or property, include the listing name and asking price you saw.</li><li>For finance, include the listing or loan type and the amount you have in mind, if known.</li><li>For training, include the program, your current level, and your preferred schedule.</li><li>For visa or business support, briefly share your situation and your goal.</li></ul><p><a href="https://wa.me/${COMPANY_WHATSAPP}" target="_blank" rel="noreferrer">Message on WhatsApp</a> · <a href="/inventory">Browse listings</a></p></main>`
         }
     ];
 }
