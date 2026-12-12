@@ -38,7 +38,7 @@ export function HomePage() {
             category: "yachts" as const,
             label: "Yachts",
             description: "Private yachts and marine listings.",
-            image: "/assets/category-yacht-premium.png",
+            image: "/assets/category-yacht-premium.jpg",
             imagePosition: "object-[52%_center]",
             desktopClass: "lg:flex-[0.9] lg:h-[30rem]",
             Icon: YachtIcon
@@ -47,7 +47,7 @@ export function HomePage() {
             category: "properties" as const,
             label: "Properties",
             description: "Premium homes and investment properties.",
-            image: "/assets/category-property-premium.png",
+            image: "/assets/category-property-premium.jpg",
             imagePosition: "object-[54%_center]",
             desktopClass: "lg:flex-[1.02] lg:h-[32rem]",
             Icon: PropertyIcon
@@ -69,7 +69,7 @@ export function HomePage() {
                     <div className="relative min-h-[68svh] overflow-hidden rounded-[1.9rem] border border-stone-200/80 bg-[linear-gradient(135deg,#fbf7f1_0%,#f6efe5_100%)] px-4 pb-5 pt-8 shadow-[0_20px_54px_rgba(15,23,42,0.05)] sm:min-h-[38rem] sm:rounded-[2.35rem] sm:px-7 sm:pb-7 sm:pt-9 md:min-h-[40rem] lg:min-h-[82vh] lg:px-8 lg:py-10 xl:min-h-[86vh]">
                         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[43%] overflow-hidden lg:hidden">
                             <img
-                                src="/assets/hero-lifestyle-marketplace-mobile.png"
+                                src="/assets/hero-lifestyle-marketplace-mobile.jpg"
                                 alt="Premium waterfront home, yacht, and premium vehicle"
                                 className="h-full w-full object-cover object-[58%_76%]"
                             />
@@ -84,7 +84,7 @@ export function HomePage() {
 
                         <div className="absolute inset-y-0 right-0 hidden w-[66%] lg:block">
                             <img
-                                src="/assets/hero-lifestyle-marketplace.png"
+                                src="/assets/hero-lifestyle-marketplace.jpg"
                                 alt="Premium waterfront home, yacht, and premium vehicle"
                                 className="h-full w-full object-cover object-[68%_center]"
                             />

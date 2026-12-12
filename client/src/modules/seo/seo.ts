@@ -3,7 +3,7 @@ import { useEffect } from "react";
 export const SITE_URL = "https://www.robarol.com";
 export const SITE_NAME = "Robarol";
 
-export const DEFAULT_SEO_IMAGE = `${SITE_URL}/assets/hero-lifestyle-marketplace.png`;
+export const DEFAULT_SEO_IMAGE = `${SITE_URL}/assets/hero-lifestyle-marketplace.jpg`;
 export const DEFAULT_DESCRIPTION =
     "Robarol Singapore: luxury cars, yachts and properties with clear pricing and direct inquiry, plus finance and loan support for private and commercial buyers.";
 
@@ -12,7 +12,7 @@ interface PageSeoOptions {
     description?: string;
     path: string;
     image?: string;
-    type?: "website" | "product";
+    type?: "website" | "product" | "article";
     noindex?: boolean;
     jsonLd?: unknown;
 }
@@ -63,6 +63,25 @@ export function buildFaqJsonLd(items: FaqItem[]) {
                 text: item.answer
             }
         }))
+    };
+}
+
+export function buildArticleJsonLd({ title, description, path }: Pick<PageSeoOptions, "title" | "description" | "path">) {
+    const url = `${SITE_URL}${path}`;
+
+    return {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: title,
+        description: description ?? DEFAULT_DESCRIPTION,
+        url,
+        mainEntityOfPage: url,
+        publisher: {
+            "@type": "Organization",
+            name: SITE_NAME,
+            url: `${SITE_URL}/`,
+            logo: `${SITE_URL}/assets/robarol-logo.png`
+        }
     };
 }
 

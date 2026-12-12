@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const SITE_URL = "https://www.robarol.com";
 const SITE_NAME = "Robarol";
-const DEFAULT_IMAGE = `${SITE_URL}/assets/hero-lifestyle-marketplace.png`;
+const DEFAULT_IMAGE = `${SITE_URL}/assets/hero-lifestyle-marketplace.jpg`;
 const COMPANY_EMAIL = "yachts@robarol.com";
 const COMPANY_PHONE_DISPLAY = "+65 8086 8730";
 const COMPANY_WHATSAPP = "6580868730";
@@ -281,7 +281,18 @@ function renderPage(template, { title, description, path, image, type = "website
     html = setMetaContent(html, "property", "og:description", description);
     html = setMetaContent(html, "property", "og:type", type);
     html = setMetaContent(html, "property", "og:url", canonicalUrl);
+    if (imageUrl !== DEFAULT_IMAGE) {
+        html = html.replace(/<meta\s+property="og:image:(width|height)"[^>]*>\n?/gi, "");
+    }
     html = setMetaContent(html, "property", "og:image", imageUrl);
+    html = setMetaContent(html, "property", "og:image:secure_url", imageUrl);
+    if (/\.(jpe?g)(\?|#|$)/i.test(imageUrl)) {
+        html = setMetaContent(html, "property", "og:image:type", "image/jpeg");
+    } else if (/\.png(\?|#|$)/i.test(imageUrl)) {
+        html = setMetaContent(html, "property", "og:image:type", "image/png");
+    } else if (/\.webp(\?|#|$)/i.test(imageUrl)) {
+        html = setMetaContent(html, "property", "og:image:type", "image/webp");
+    }
     html = setMetaContent(html, "name", "twitter:title", title);
     html = setMetaContent(html, "name", "twitter:description", description);
     html = setMetaContent(html, "name", "twitter:image", imageUrl);
@@ -398,6 +409,25 @@ function faqBodyHtml(items) {
     return `<h2>Frequently asked questions</h2><dl>${entries}</dl>`;
 }
 
+function articleJsonLd(title, description, path) {
+    const url = `${SITE_URL}${path}`;
+
+    return {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: title,
+        description,
+        url,
+        mainEntityOfPage: url,
+        publisher: {
+            "@type": "Organization",
+            name: SITE_NAME,
+            url: `${SITE_URL}/`,
+            logo: `${SITE_URL}/assets/robarol-logo.png`
+        }
+    };
+}
+
 function staticPages(listings) {
     const featured = listings.filter((listing) => listing.status === "available").slice(0, 12);
 
@@ -466,6 +496,32 @@ function staticPages(listings) {
             description:
                 "Contact Robarol in Singapore for automobile and yacht inquiries, finance and loan support, business assistance, or visa and relocation support.",
             bodyHtml: `<main><h1>Contact &amp; inquiry.</h1><p>Robarol serves private and commercial clients in Singapore by phone, WhatsApp, and email. Email <a href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a> or call <a href="tel:+6580868730">${COMPANY_PHONE_DISPLAY}</a>.</p><h2>Before you inquire</h2><ul><li>For a car, yacht, or property, include the listing name and asking price you saw.</li><li>For finance, include the listing or loan type and the amount you have in mind, if known.</li><li>For training, include the program, your current level, and your preferred schedule.</li><li>For visa or business support, briefly share your situation and your goal.</li></ul><p><a href="https://wa.me/${COMPANY_WHATSAPP}" target="_blank" rel="noreferrer">Message on WhatsApp</a> · <a href="/inventory">Browse listings</a></p></main>`
+        },
+        {
+            path: "/guides/buying-a-coe-car-in-singapore",
+            title: "Buying a COE Car in Singapore: What to Check Before You Pay | Robarol",
+            description:
+                "A practical guide to buying a COE car in Singapore: COE renewal and expiry, total running budget, financing basics, and the checks to make before viewing.",
+            type: "article",
+            jsonLd: articleJsonLd(
+                "Buying a COE Car in Singapore: What to Check Before You Pay",
+                "A practical guide to buying a COE car in Singapore: COE renewal and expiry, total running budget, financing basics, and the checks to make before viewing.",
+                "/guides/buying-a-coe-car-in-singapore"
+            ),
+            bodyHtml: `<main><h1>Buying a COE car in Singapore</h1><h2>What a COE car is</h2><p>A COE car is a car whose Certificate of Entitlement (COE) is approaching expiry or close to the end of its 10-year entitlement. The shorter remaining entitlement is the trade-off, so check the exact COE expiry date first.</p><h2>Budget for the total cost, not the sticker price</h2><p>Your real budget includes the purchase price, insurance, road tax, servicing, and repairs. If you renew the COE later, that premium is separate from the purchase price.</p><h2>Financing a COE car</h2><p>Lenders look closely at the remaining COE period and the loan tenure. Robarol provides finance support for selected automobile purchases, and final approval always depends on the lender.</p><h2>Checks to make before you view</h2><p>Ask for the registration date, COE expiry date, mileage, number of previous owners, and recent servicing records. On viewing, check cold-start behaviour, gearbox smoothness, leaks, and air-conditioning cooling.</p><p><a href="/inventory?category=automobiles">Browse automobiles</a> · <a href="/finance">Finance support</a> · <a href="/contact">Contact Robarol</a></p></main>`
+        },
+        {
+            path: "/guides/yacht-buying-and-loan-singapore",
+            title: "Buying a Yacht in Singapore: Costs, Checks, and Loan Basics | Robarol",
+            description:
+                "A practical guide to buying a yacht or boat in Singapore: total ownership costs, survey and document checks, marina berthing, and how yacht financing works.",
+            type: "article",
+            jsonLd: articleJsonLd(
+                "Buying a Yacht in Singapore: Costs, Checks, and Loan Basics",
+                "A practical guide to buying a yacht or boat in Singapore: total ownership costs, survey and document checks, marina berthing, and how yacht financing works.",
+                "/guides/yacht-buying-and-loan-singapore"
+            ),
+            bodyHtml: `<main><h1>Buying a yacht in Singapore</h1><h2>Budget for ownership, not just the purchase price</h2><p>A realistic budget includes marina berthing, insurance, routine servicing, fuel, and a maintenance reserve. Confirm where the boat will be kept before you commit.</p><h2>Checks and documents before you pay</h2><p>Confirm ownership documents, licence status where applicable, any outstanding finance, and what equipment the sale includes. A pre-purchase survey by a qualified marine surveyor is strongly recommended for used boats.</p><h2>How yacht financing works</h2><p>Yacht loans are usually secured against the boat, and lenders assess the boat and your income and credit profile. Robarol provides finance support for selected yacht purchases, and final approval always depends on the lender.</p><h2>Viewing questions worth asking</h2><p>Ask about engine hours, last major service, recent repairs, and antifouling date. Check passenger capacity and licensing limits for how you plan to use the boat.</p><p><a href="/inventory?category=yachts">Browse yachts</a> · <a href="/finance">Yacht loan support</a> · <a href="/contact">Contact Robarol</a></p></main>`
         }
     ];
 }
@@ -479,6 +535,8 @@ function buildSitemap(listings) {
         { path: "/fitness", changefreq: "monthly", priority: "0.6" },
         { path: "/about", changefreq: "monthly", priority: "0.6" },
         { path: "/contact", changefreq: "monthly", priority: "0.7" },
+        { path: "/guides/buying-a-coe-car-in-singapore", changefreq: "monthly", priority: "0.7" },
+        { path: "/guides/yacht-buying-and-loan-singapore", changefreq: "monthly", priority: "0.7" },
         ...listings.map((listing) => ({
             path: getListingPath(listing),
             changefreq: listing.status === "available" ? "weekly" : "monthly",

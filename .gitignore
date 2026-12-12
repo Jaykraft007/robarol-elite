@@ -4,8 +4,7 @@ client/dist
 server/dist
 .DS_Store
 *.local
-.env
-.env.*
 !.env.example
 *.log
 server/logs/
+config.bat

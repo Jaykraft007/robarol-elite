@@ -133,6 +133,31 @@ export function FinancePage() {
                         </NavLink>
                     </div>
 
+                    <div className="mt-5 flex flex-col gap-3 rounded-[1.3rem] border border-stone-200/80 bg-white/72 px-4 py-4 shadow-[0_10px_24px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                        <div>
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-stone-500">
+                                Buying Guides
+                            </p>
+                            <p className="mt-1 text-sm leading-6 text-slate-600">
+                                Before you finance, check the costs and documents involved.
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                            <NavLink
+                                to="/guides/buying-a-coe-car-in-singapore"
+                                className="inline-flex items-center justify-center rounded-full border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-950 hover:bg-stone-50"
+                            >
+                                COE car guide
+                            </NavLink>
+                            <NavLink
+                                to="/guides/yacht-buying-and-loan-singapore"
+                                className="inline-flex items-center justify-center rounded-full border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-950 hover:bg-stone-50"
+                            >
+                                Yacht buying guide
+                            </NavLink>
+                        </div>
+                    </div>
+
                     <FaqSection items={financeFaqs} />
                 </div>
             </section>

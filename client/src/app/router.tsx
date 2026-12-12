@@ -1,15 +1,8 @@
+import { lazy, Suspense } from "react";
 import { createBrowserRouter, Navigate } from "react-router";
 
-import { AdminRouteGuard } from "../components/admin/admin-route-guard";
-import { AdminLayout } from "../components/admin/admin-layout";
 import { SiteLayout } from "../components/layout/site-layout";
-import { AdminSessionProvider } from "../modules/admin-session/admin-session.context";
 import { SiteDataProvider } from "../modules/site-data/site-data.context";
-import { AdminListingFormPage } from "../pages/admin-listing-form-page";
-import { AdminInquiriesPage } from "../pages/admin-inquiries-page";
-import { AdminLoginPage } from "../pages/admin-login-page";
-import { AdminListingsPage } from "../pages/admin-listings-page";
-import { AdminSignupPage } from "../pages/admin-signup-page";
 import { AboutPage } from "../pages/about-page";
 import { ContactPage } from "../pages/contact-page";
 import { FitnessPage } from "../pages/fitness-page";
@@ -19,6 +12,22 @@ import { InventoryPage } from "../pages/inventory-page";
 import { ListingDetailPage } from "../pages/listing-detail-page";
 import { NotFoundPage } from "../pages/not-found-page";
 import { ServicesPage } from "../pages/services-page";
+import { CoeCarGuidePage, YachtGuidePage } from "../pages/guide-pages";
+
+const AdminSessionProvider = lazy(() =>
+    import("../modules/admin-session/admin-session.context").then((module) => ({ default: module.AdminSessionProvider }))
+);
+const AdminRouteGuard = lazy(() =>
+    import("../components/admin/admin-route-guard").then((module) => ({ default: module.AdminRouteGuard }))
+);
+const AdminLayout = lazy(() => import("../components/admin/admin-layout").then((module) => ({ default: module.AdminLayout })));
+const AdminLoginPage = lazy(() => import("../pages/admin-login-page").then((module) => ({ default: module.AdminLoginPage })));
+const AdminSignupPage = lazy(() => import("../pages/admin-signup-page").then((module) => ({ default: module.AdminSignupPage })));
+const AdminListingsPage = lazy(() => import("../pages/admin-listings-page").then((module) => ({ default: module.AdminListingsPage })));
+const AdminInquiriesPage = lazy(() => import("../pages/admin-inquiries-page").then((module) => ({ default: module.AdminInquiriesPage })));
+const AdminListingFormPage = lazy(() =>
+    import("../pages/admin-listing-form-page").then((module) => ({ default: module.AdminListingFormPage }))
+);
 
 function AppRoot() {
     return (
@@ -52,28 +61,38 @@ export const router = createBrowserRouter([
             { path: "fitness", element: <FitnessPage /> },
             { path: "finance", element: <FinancePage /> },
             { path: "about", element: <AboutPage /> },
-            { path: "contact", element: <ContactPage /> }
+            { path: "contact", element: <ContactPage /> },
+            { path: "guides/buying-a-coe-car-in-singapore", element: <CoeCarGuidePage /> },
+            { path: "guides/yacht-buying-and-loan-singapore", element: <YachtGuidePage /> }
         ]
     },
     {
         path: "/admin/login",
         element: (
-            <AdminSessionProvider>
-                <AdminLoginPage />
-            </AdminSessionProvider>
+            <Suspense fallback={null}>
+                <AdminSessionProvider>
+                    <AdminLoginPage />
+                </AdminSessionProvider>
+            </Suspense>
         )
     },
     {
         path: "/admin/signup",
         element: (
-            <AdminSessionProvider>
-                <AdminSignupPage />
-            </AdminSessionProvider>
+            <Suspense fallback={null}>
+                <AdminSessionProvider>
+                    <AdminSignupPage />
+                </AdminSessionProvider>
+            </Suspense>
         )
     },
     {
         path: "/admin",
-        element: <AdminRoot />,
+        element: (
+            <Suspense fallback={null}>
+                <AdminRoot />
+            </Suspense>
+        ),
         children: [
             { index: true, element: <Navigate to="/admin/listings" replace /> },
             { path: "listings", element: <AdminListingsPage /> },

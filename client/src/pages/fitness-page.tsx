@@ -131,7 +131,7 @@ export function FitnessPage() {
                     <div className="grid gap-3 sm:grid-cols-[1.08fr_0.92fr] lg:grid-cols-[1fr_1fr]">
                         <article className="group relative min-h-[24rem] overflow-hidden rounded-[1rem] border border-stone-900/80 bg-black shadow-[0_18px_40px_rgba(15,23,42,0.16)] sm:min-h-[31rem]">
                             <img
-                                src="/assets/fitness-2.png"
+                                src="/assets/fitness-2.jpg"
                                 alt="Bodycraft Fitness owner in a brand portrait"
                                 className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                             />
@@ -159,7 +159,7 @@ export function FitnessPage() {
                         <div className="grid gap-3">
                             <article className="group relative min-h-[24rem] overflow-hidden rounded-[1rem] border border-stone-900/80 bg-black shadow-[0_14px_34px_rgba(15,23,42,0.14)] sm:min-h-[11.6rem] lg:min-h-[31rem]">
                                 <img
-                                    src="/assets/fitness-1.png"
+                                    src="/assets/fitness-1.jpg"
                                     alt="Bodycraft Fitness owner during a studio shoot"
                                     className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                                 />

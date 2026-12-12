@@ -118,6 +118,17 @@ export function InventoryPage() {
                         <h1 className="font-hero-display mt-2 text-[1.28rem] leading-[1.16] text-slate-950 sm:text-[1.6rem] lg:text-[1.95rem]">
                             Browse verified automobiles, yachts and properties available for direct inquiry.
                         </h1>
+                        <p className="mt-3 max-w-[36rem] text-sm leading-6 text-slate-600">
+                            New to COE cars or yachts? Read our{" "}
+                            <NavLink to="/guides/buying-a-coe-car-in-singapore" className="font-medium text-slate-900 underline-offset-4 hover:underline">
+                                COE car guide
+                            </NavLink>{" "}
+                            and{" "}
+                            <NavLink to="/guides/yacht-buying-and-loan-singapore" className="font-medium text-slate-900 underline-offset-4 hover:underline">
+                                yacht buying guide
+                            </NavLink>{" "}
+                            before you inquire.
+                        </p>
                     </div>
                 </div>
             </section>
